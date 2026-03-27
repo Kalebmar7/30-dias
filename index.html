@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 Días Contigo 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow-x: hidden;
+  overflow-y: auto; /* ✅ FIX SCROLL */
+  text-align: center;
+  color: white;
+}
+
+/* TITULO */
+h1 {
+  margin-top: 40px;
+  font-size: 2.3rem;
+}
+
+/* CONTADOR */
+#contador {
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+/* BOTON */
+.btn {
+  background: white;
+  color: #ff4f7b;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* CARTA */
+.card {
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 30px auto;
+  width: 90%;
+  max-width: 500px;
+  display: none;
+}
+
+/* TEXTO */
+#texto {
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+/* CORAZONES NORMALES */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* PANTALLA FINAL */
+.final {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 105, 135, 0.9);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* TEXTO GRANDE */
+.bigLove {
+  font-size: 3rem;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+.subLove {
+  font-size: 1.3rem;
+  margin-top: 10px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* CORAZONES GRANDES */
+.bigHeart {
+  position: absolute;
+  color: red;
+  font-size: 40px;
+  animation: floatBig 6s linear infinite;
+}
+
+@keyframes floatBig {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 480px) {
+  .bigLove { font-size: 2rem; }
+  .subLove { font-size: 1rem; }
+  .btn { width: 90%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSICA -->
+<audio id="musica" loop>
+  <source src="contigo.mp3" type="audio/mpeg">
+</audio>
+
+<h1>💖 30 Días Contigo 💖</h1>
+
+<div id="contador">
+  ⏳ Calculando...
+</div>
+
+<button class="btn" onclick="mostrarMensaje()">Abrir carta 💌</button>
+
+<div class="card" id="mensaje">
+  <p id="texto"></p>
+  <button class="btn" onclick="respuesta()">Seguimos ❤️</button>
+</div>
+
+<div class="final" id="final">
+  <div class="bigLove">❤️ TE AMO ASHLEY ❤️</div>
+  <div class="subLove">Eres el amor de mi vida 💖</div>
+</div>
+
+<script>
+// ⏳ CONTADOR
+const fechaInicio = new Date("2026-02-26T00:00:00");
+
+function actualizarContador() {
+  const ahora = new Date();
+  const diff = ahora - fechaInicio;
+
+  const dias = Math.floor(diff / (1000*60*60*24));
+  const horas = Math.floor((diff / (1000*60*60)) % 24);
+  const minutos = Math.floor((diff / (1000*60)) % 60);
+  const segundos = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    `💖 ${dias} días, ${horas}h ${minutos}m ${segundos}s juntos`;
+}
+
+setInterval(actualizarContador, 1000);
+
+// 💌 MENSAJE
+const mensaje = `Amor... 💖
+
+Hoy cumplimos 30 días de novios, y aunque parezca poco tiempo, para mí han sido los días más bonitos de mi vida.
+
+Cada momento contigo me ha hecho enamorarme más de ti.
+
+Aunque estemos lejos, te siento tan cerca de mi corazón todos los días.
+
+Le pido a Dios que estos 30 días se conviertan en 30 años juntos.
+
+Te amo muchísimo Ashley ❤️`;
+
+let i = 0;
+
+function mostrarMensaje() {
+  document.getElementById("mensaje").style.display = "block";
+  escribir();
+
+  // 🎵 PLAY MUSICA
+  document.getElementById("musica").play().catch(()=>{});
+}
+
+function escribir() {
+  if (i < mensaje.length) {
+    document.getElementById("texto").innerHTML += mensaje.charAt(i);
+    i++;
+    setTimeout(escribir, 35);
+  }
+}
+
+// ❤️ FINAL
+function respuesta() {
+  document.getElementById("final").style.display = "flex";
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("bigHeart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"vw";
+    document.body.appendChild(heart);
+
+    setTimeout(()=> heart.remove(), 6000);
+  }, 300);
+}
+
+// ❤️ CORAZONES
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100+"vw";
+  document.body.appendChild(heart);
+
+  setTimeout(()=> heart.remove(), 6000);
+}, 400);
+
+</script>
+
+</body>
+</html>
